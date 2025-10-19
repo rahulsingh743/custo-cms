@@ -1,61 +1,126 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Custo-CMS (Custom Laravel CMS)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Short description
 
-## About Laravel
+A lightweight custom Content Management System (CMS) built with Laravel. Provides page management, media library, user roles & permissions, and a simple theme system tailored for small to mid-size projects.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Quick Git guide
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Initialize: `git init` (only if repo not initialized).
+- Branching:
+  - `main` (stable production)
+  - `develop` (integration)
+  - `feature/<name>` (new features)
+  - `fix/<issue>` (bug fixes)
+- Commit messages: use imperative style, reference issue/ ticket id when applicable (e.g., "Add media upload validation (#123)").
+- Pull Requests: target develop for features, include description, testing steps, and screenshots if UI changes.
+- Tags: use semantic versioning for releases (v1.0.0).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Prerequisites
 
-## Learning Laravel
+- PHP 8.x (check composer.json)
+- Composer
+- MySQL or compatible DB
+- Node.js & npm/yarn (for frontend assets)
+- Git
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Setup (local)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+1. Clone repository:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+   `git clone <repo-url> c:\work\custo-cms`
 
-## Laravel Sponsors
+2. Install PHP dependencies:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   ```bash
+   cd c:\work\custo-cms
+   composer install
+   ```
 
-### Premium Partners
+3. Copy env and generate key:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. Configure .env (DB, mail, app url)
+5. Install frontend dependencies and build:
+
+   ```bash
+   npm install
+   npm run dev   (or npm run build for production)
+   ```
+
+6. Run migrations & seeders:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+7. Create storage symlink:
+
+   ```bash
+   php artisan storage:link
+   ```
+
+8. Start local server:
+
+   ```bash
+   php artisan serve
+   ```
+
+## Common artisan & git commands
+
+- Migrate: `php artisan migrate`
+- Rollback: `php artisan migrate:rollback`
+- Seed: `php artisan db:seed`
+- Queue worker: `php artisan queue:work`
+- Tests: `php artisan test`
+- Create branch: `git checkout -b feature/your-feature`
+- Push: `git push origin feature/your-feature`
+
+## Project structure (high level)
+
+- `app/` — core application logic, models, services
+- `database/` — migrations and seeders
+- `resources/views/` — Blade templates (themes & admin)
+- `resources/js/css` — frontend assets
+- `routes/web.php` & `api.php` — routing
+- `public/` — compiled assets and entrypoint
+
+## Custom CMS overview
+
+- Pages: dynamic page builder with blocks/components.
+- Media: upload, library, basic image processing.
+- Users & Roles: role-based access for admin/editor roles.
+- Settings: central settings table for site options.
+- Themes: simple blade-based themes and overrides.
+
+## Deployment tips
+
+- Use environment variables (do not commit .env).
+- Run migrations and optimize:
+
+  ```bash
+  php artisan migrate --force
+  php artisan config:cache
+  php artisan route:cache
+  php artisan view:cache
+  ```
+
+- Use a process manager (supervisor) for queue and workers.
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Open issues for bugs/features.
+- Follow branch and commit conventions.
+- Include tests for important logic when possible.
 
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Contact
+
+For developer onboarding or architecture questions, refer to docs/ or contact the repository maintainer.
